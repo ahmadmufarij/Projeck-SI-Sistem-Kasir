@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kasir Bu Naila</title>
+<meta name="claude:search" content="Kasir digital (POS) dan pembukuan harian untuk kantin. Mencatat penjualan, kembalian, stok, belanja modal, menu terlaris, dan rekap harian, dengan kunci PIN dan cadangan data.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;420;550&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lock">
+  <h1>Kantin Bu Naila</h1>
+  <p id="hint"></p>
+  <input id="pin" type="password" autocomplete="off" aria-label="PIN atau kata sandi">
+  <input id="pin2" type="password" autocomplete="off" aria-label="Ulangi PIN" placeholder="Ulangi PIN" hidden>
+  <button id="enter">Masuk</button>
+  <p id="err" role="alert"></p>
+</div>
+
+<div id="app" hidden>
+<nav></nav>
+<main>
+<section id="kasir">
+  <h1>Kasir</h1>
+  <div class="two">
+    <div class="grid" id="menus"></div>
+    <div class="card">
+      <h2>Pesanan</h2>
+      <div id="cart"></div>
+      <p class="big" id="total"></p>
+      <label for="cash">Uang diterima (Rp)</label>
+      <input id="cash" type="number" inputmode="numeric" min="0">
+      <div class="grid" id="quick" style="margin:8px 0"></div>
+      <p id="change" aria-live="polite"></p>
+      <button class="p" id="pay" style="width:100%;margin:8px 0">Simpan transaksi</button>
+      <button id="clear" style="width:100%">Batalkan pesanan</button>
+    </div>
+  </div>
+</section>
+
+<section id="belanja" hidden>
+  <h1>Belanja modal</h1>
+  <form class="card" id="fx">
+    <input name="ket" required placeholder="Keterangan, misalnya beras dan telur" aria-label="Keterangan">
+    <input name="rp" required type="number" min="1" placeholder="Nominal (Rp)" aria-label="Nominal">
+    <button class="p">Simpan pengeluaran</button>
+  </form>
+  <div class="card"><h2>Hari ini</h2><div id="exps"></div></div>
+</section>
+
+<section id="rekap" hidden>
+  <h1>Rekap harian</h1>
+  <form id="fr"><input type="date" id="date" aria-label="Tanggal"><button class="p">Lihat Rekap</button></form>
+  <div id="report"></div>
+</section>
+
+<section id="menu" hidden>
+  <h1>Menu dan stok</h1>
+  <form class="card" id="fm">
+    <input name="n" required placeholder="Nama menu" aria-label="Nama menu">
+    <input name="h" required type="number" min="1" placeholder="Harga (Rp)" aria-label="Harga">
+    <input name="s" required type="number" min="0" placeholder="Stok hari ini" aria-label="Stok">
+    <button class="p">Simpan menu</button>
+    <label>Nama yang sama akan memperbarui harga dan stok menu tersebut.</label>
+  </form>
+  <div class="card" id="mlist"></div>
+</section>
+
+<section id="data" hidden>
+  <h1>Cadangan data</h1>
+  <div class="card">
+    <p id="binfo"></p>
+    <p style="margin:8px 0">Salin teks cadangan lalu simpan di catatan HP atau kirim ke WhatsApp sendiri. Untuk memulihkan, tempel teksnya di sini.</p>
+    <textarea id="box" rows="6" aria-label="Teks cadangan"></textarea>
+    <p style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+      <button class="p" id="copy">Salin cadangan</button><button id="auto">Lihat cadangan otomatis</button><button id="restore">Pulihkan dari teks</button>
+    </p>
+  </div>
+  <button id="out">Kunci aplikasi</button>
+</section>
+</main>
+</div>
+<div id="msg" role="status" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
